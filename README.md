@@ -8,6 +8,7 @@ Public benchmark datasets, verification scripts, and runnable fixtures from [Gre
 
 | Study | Date measured | Key result | Verify locally | Canonical report |
 |---|---|---|---|---|
+| **[Uptime checks on FastAPI](uptime-probes-2026-12-17/)** | 2026-12-17 | 10% more metered compute with five-minute checks and 100% more with 30-second checks than without checks in this resident-app test. | `python3 uptime-probes-2026-12-17/analyze.py --verify` | [Read report](https://gregale.dev/research/uptime-probes-2026-12-17) |
 | **WebSocket & SSE idle cost matrix (8 platforms)** | 2026-12-09 | 30-day (`720h`) quiet WebSocket & `EventSource` SSE cost model across 8 platforms: Cloudflare DO Hibernation wins WebSocket-only (`$0`–`$5`), while Gregale Pro (`$30/mo` up to `1,000` conns) bundles scale-to-zero HTTP compute for both WS and SSE offload | `python3 websocket-sse-idle-cost-matrix-2026-12-09/analyze.py --verify` | [Read report](https://gregale.dev/research/websocket-sse-idle-cost-matrix-2026-12-09) |
 | **Remote MCP server hosting matrix (8 platforms)** | 2026-12-09 | 8 platforms scored across 8 Streamable HTTP MCP hosting, OAuth 2.1, per-tool scope, `Origin` check, timeout (`>=300s`), pre-cutover `tools/list`, drift lock, and scale-to-zero criteria (16-pt rubric): Gregale 16/16, AWS AgentCore 12/16, Cloud Run & Vercel 10/16, Cloudflare Workers 9/16, Azure Functions 8/16, Fly.io 6/16, Render 5/16 | `python3 mcp-server-hosting-matrix-2026-12-09/analyze.py --verify` | [Read report](https://gregale.dev/research/mcp-server-hosting-matrix-2026-12-09) |
 | **PaaS release rollbacks & PostgreSQL recovery matrix (8 platforms)** | 2026-11-26 | 8 platforms scored across 8 code-rollback, canary auto-rollback, config pinning, and managed PostgreSQL PITR recovery controls (16-pt rubric): Gregale 16/16, Heroku 11/16, Google Cloud Run 10/16, Railway & Render 8/16, DigitalOcean App Platform & Fly.io 7/16, AWS App Runner 5/16 | `python3 paas-rollback-and-migration-recovery-matrix-2026-11-26/analyze.py --verify` | [Read report](https://gregale.dev/research/paas-rollback-and-migration-recovery-matrix-2026-11-26) |
@@ -21,6 +22,7 @@ Public benchmark datasets, verification scripts, and runnable fixtures from [Gre
 Every check uses Python 3.11+ and the Python standard library only (no third-party packages required):
 
 ```sh
+python3 uptime-probes-2026-12-17/analyze.py --verify
 python3 websocket-sse-idle-cost-matrix-2026-12-09/analyze.py --verify
 python3 mcp-server-hosting-matrix-2026-12-09/analyze.py --verify
 python3 paas-rollback-and-migration-recovery-matrix-2026-11-26/analyze.py --verify
